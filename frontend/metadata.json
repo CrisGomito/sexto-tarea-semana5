@@ -1,0 +1,6 @@
+{
+  "name": "Gestión de Productos — Semana 5",
+  "description": "Aplicación web Angular + PHP/MySQL para consultar e insertar registros de productos en la base de datos sexto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

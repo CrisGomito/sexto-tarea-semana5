@@ -1,0 +1,100 @@
+<section class="space-y-6">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="space-y-1">
+      <p class="text-xs font-medium text-slate-500">
+        Exportación local <span aria-hidden="true">·</span> Windows + XAMPP + VS Code
+      </p>
+      <h1 class="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+        Guía de integración PHP y MySQL
+      </h1>
+      <p class="max-w-2xl text-sm text-slate-600">
+        Todos los archivos del backend PHP y el script SQL se incluyen dentro de la carpeta <span class="font-mono text-xs text-slate-900">backend/</span> del proyecto exportado.
+      </p>
+    </div>
+
+    <a
+      routerLink="/"
+      class="inline-flex items-center gap-1.5 self-start rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+    >
+      <mat-icon class="!text-[18px] !h-[18px] !w-[18px] leading-none" aria-hidden="true">arrow_back</mat-icon>
+      <span>Volver al catálogo</span>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div class="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-7 space-y-5">
+      <h2 class="text-base font-semibold text-slate-950">Pasos para ejecutar en tu computador</h2>
+
+      <ol class="space-y-4 text-sm text-slate-700">
+        <li class="space-y-1">
+          <p class="font-semibold text-slate-950">01. Crear la tabla en la base de datos sexto</p>
+          <p>
+            Inicia Apache y MySQL en XAMPP, abre phpMyAdmin, selecciona la base de datos
+            <span class="font-mono text-xs font-medium text-slate-900">sexto</span> y ejecuta
+            <span class="font-mono text-xs font-medium text-slate-900">backend/database.sql</span>.
+          </p>
+        </li>
+        <li class="space-y-1">
+          <p class="font-semibold text-slate-950">02. Copiar el backend PHP a htdocs</p>
+          <p>
+            Copia la carpeta <span class="font-mono text-xs font-medium text-slate-900">backend/</span> en
+            <span class="font-mono text-xs font-medium text-slate-900">C:\xampp\htdocs\sexto\backend\</span>.
+            La clase <span class="font-mono text-xs font-medium text-slate-900">Conexion</span> ya tiene configuradas tus credenciales (<span class="font-mono text-xs">localhost</span>, usuario <span class="font-mono text-xs">root</span>, contraseña vacía, DB <span class="font-mono text-xs">sexto</span>).
+          </p>
+        </li>
+        <li class="space-y-1">
+          <p class="font-semibold text-slate-950">03. Iniciar Angular desde Visual Studio Code</p>
+          <p>
+            Ejecuta <span class="font-mono text-xs font-medium text-slate-900">npm install</span> y luego
+            <span class="font-mono text-xs font-medium text-slate-900">ng serve</span>. Al abrir
+            <span class="font-mono text-xs font-medium text-slate-900">http://localhost:4200</span>, el servicio Angular se conecta automáticamente a
+            <span class="font-mono text-xs font-medium text-emerald-800">{{ urlPhp }}</span>.
+          </p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-5 space-y-4">
+      <h2 class="text-base font-semibold text-slate-950">Archivos incluidos en el paquete</h2>
+      <ul class="divide-y divide-slate-100 text-sm">
+        <li class="py-2.5">
+          <p class="font-mono text-xs font-semibold text-slate-900">backend/conexion.php</p>
+          <p class="mt-0.5 text-xs text-slate-600">Conexión mysqli UTF-8 hacia la base de datos sexto.</p>
+        </li>
+        <li class="py-2.5">
+          <p class="font-mono text-xs font-semibold text-slate-900">backend/producto.php</p>
+          <p class="mt-0.5 text-xs text-slate-600">Consultas preparadas: listar, buscar, insertar, actualizar y eliminar.</p>
+        </li>
+        <li class="py-2.5">
+          <p class="font-mono text-xs font-semibold text-slate-900">backend/api.php</p>
+          <p class="mt-0.5 text-xs text-slate-600">API REST JSON con validación de entrada y CORS para localhost:4200.</p>
+        </li>
+        <li class="py-2.5">
+          <p class="font-mono text-xs font-semibold text-slate-900">src/app/services/producto.ts</p>
+          <p class="mt-0.5 text-xs text-slate-600">Servicio HttpClient Angular con métodos CRUD completos.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <h2 class="text-base font-semibold text-slate-950">Script SQL de la tabla productos</h2>
+        <p class="text-xs text-slate-500">Contenido principal de backend/database.sql</p>
+      </div>
+      <button
+        type="button"
+        (click)="copiarSql()"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap"
+      >
+        <mat-icon class="!text-[16px] !h-[16px] !w-[16px] leading-none" aria-hidden="true">
+          {{ copiado() ? 'check' : 'content_copy' }}
+        </mat-icon>
+        <span>{{ copiado() ? 'SQL copiado' : 'Copiar SQL' }}</span>
+      </button>
+    </div>
+
+    <pre class="overflow-x-auto rounded-lg bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100">{{ scriptSql }}</pre>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+# Dependencias y compilación
+node_modules/
+bin/
+obj/
+dist/
+build/
+vendor/
+__pycache__/
+
+# Entorno y caché local
+.env
+.env.local
+.vscode/*
+!.vscode/extensions.json
